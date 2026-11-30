@@ -1,0 +1,64 @@
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+main > h1 {
+  font-size: 22px;
+}
+
+main > p {
+  margin: -10px 0 0;
+}
+
+.card p {
+  margin: 0 0 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field select {
+  max-width: 260px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+#keyStatus {
+  margin-top: 8px;
+}
+
+.model-field {
+  margin-top: 12px;
+}
+
+.model-field input {
+  max-width: 260px;
+}
+
+.seed-patterns {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  font-size: 12px;
+}

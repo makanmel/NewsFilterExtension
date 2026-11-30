@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>News Card Filter</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="row spread">
+    <h1>News Card Filter</h1>
+    <label class="switch" title="Enable filtering">
+      <input type="checkbox" id="enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <section class="card">
+    <div id="stats" class="muted">Open itc.ua or mezha.ua to see stats.</div>
+    <div id="error" class="status-error"></div>
+  </section>
+
+  <section class="card">
+    <h2>Filter words</h2>
+    <form id="addWordForm" class="row">
+      <input type="text" id="wordInput" placeholder="word, phrase or prefix*">
+      <button type="submit">Add</button>
+    </form>
+    <div id="words" class="chips"></div>
+  </section>
+
+  <section class="card" id="hiddenSection" hidden>
+    <h2>Hidden on this page</h2>
+    <ul id="hiddenList" class="list"></ul>
+  </section>
+
+  <footer class="row spread">
+    <span id="seedsInfo" class="muted"></span>
+    <button id="openOptions" class="secondary">Options</button>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

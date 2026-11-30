@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>News Card Filter — Options</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>News Card Filter</h1>
+    <p class="muted">Supported sites: itc.ua, mezha.ua</p>
+
+    <section class="card">
+      <h2>Gemini API key</h2>
+      <p class="muted">
+        Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">aistudio.google.com/apikey</a>.
+        When you choose “Filter similar cards”, the card title is sent to Gemini to extract its topic and match patterns.
+        Card titles are sent to the Gemini embeddings API only when similarity topics exist.
+      </p>
+      <div class="row">
+        <input type="password" id="apiKey" placeholder="AIza..." autocomplete="off">
+        <button id="toggleKey" class="secondary">Show</button>
+        <button id="testKey">Test</button>
+      </div>
+      <div id="keyStatus" class="muted"></div>
+      <div class="field model-field">
+        <label for="model">Preferred topic model (if it fails, other available models are tried automatically)</label>
+        <input type="text" id="model" spellcheck="false">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Filter words</h2>
+      <p class="muted">
+        One entry per line. Case-insensitive whole-word match against the card text.
+        Use <code>*</code> as a wildcard for word endings, e.g. <code>трамп*</code> matches “Трампа”, “Трампу”.
+      </p>
+      <textarea id="words" spellcheck="false"></textarea>
+    </section>
+
+    <section class="card">
+      <h2>Display</h2>
+      <div class="field">
+        <label for="hideMode">Filtered cards</label>
+        <select id="hideMode">
+          <option value="panel">Move to left panel (dim in place if there is no room)</option>
+          <option value="hide">Hide completely</option>
+          <option value="dim">Dim (reveal on hover)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="threshold">Similarity threshold: <strong id="thresholdValue"></strong></label>
+        <input type="range" id="threshold" min="0.5" max="0.95" step="0.01">
+        <p class="muted">Lower hides more cards. Use “Dim” mode and the popup’s hidden list to tune it.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row spread">
+        <h2>Similarity topics</h2>
+        <button id="clearSeeds" class="secondary">Remove all</button>
+      </div>
+      <p class="muted">
+        Added via right-click on a card → “Filter similar cards”. A card is hidden when it matches one of the topic’s patterns
+        (same syntax as filter words, comma-separated) or its title is semantically similar to the original headline.
+      </p>
+      <ul id="seeds" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <div class="row spread">
+        <div>
+          <h2>Embedding cache</h2>
+          <p id="cacheInfo" class="muted"></p>
+        </div>
+        <button id="clearCache" class="secondary">Clear cache</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

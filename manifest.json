@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "News Card Filter",
+  "version": "0.1.0",
+  "description": "Hide news cards on itc.ua and mezha.ua by keywords or by semantic similarity (Gemini embeddings).",
+  "permissions": ["storage", "contextMenus", "unlimitedStorage"],
+  "host_permissions": [
+    "https://itc.ua/*",
+    "https://*.itc.ua/*",
+    "https://mezha.ua/*",
+    "https://*.mezha.ua/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://itc.ua/*",
+        "https://*.itc.ua/*",
+        "https://mezha.ua/*",
+        "https://*.mezha.ua/*"
+      ],
+      "js": ["src/shared.js", "src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "News Card Filter",
+    "default_popup": "src/popup.html"
+  },
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": true
+  }
+}

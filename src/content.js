@@ -40,9 +40,10 @@
 
   function collectArticleLinks() {
     const linkKeys = new Map();
+    const selfKey = NF.isArticleUrl(location) ? NF.articleKey(location) : null;
     for (const anchor of document.body.querySelectorAll('a[href]')) {
       const key = articleKeyOf(anchor);
-      if (key) linkKeys.set(anchor, key);
+      if (key && key !== selfKey) linkKeys.set(anchor, key);
     }
     return linkKeys;
   }
